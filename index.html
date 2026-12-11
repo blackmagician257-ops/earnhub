@@ -6,36 +6,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101020">
 <link rel="manifest" href="manifest.json">
-<title>EarnHub 4.0</title>
-
+<title>EarnHub 5.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101020;color:white;font-family:Arial;padding-bottom:85px}
-header{padding:20px;background:#191932;display:flex;justify-content:space-between;align-items:center}
+body{margin:0;background:#0d0d1b;color:white;font-family:Arial;padding-bottom:85px}
+header{background:#17172d;padding:19px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
 .logo{font-size:25px;font-weight:bold;color:#b99aff}
-.container{max-width:650px;margin:auto;padding:17px}
+main{max-width:650px;margin:auto;padding:17px}
 .page{display:none}
 .page.active{display:block}
-.card{background:#20203c;border-radius:17px;padding:18px;margin:13px 0}
-.balance{background:linear-gradient(135deg,#6636e9,#b34bd4);padding:24px;border-radius:20px;margin:18px 0}
+.card{background:#1c1c35;padding:18px;border-radius:17px;margin:13px 0}
+.balance{background:linear-gradient(130deg,#6032dc,#a43fc2);padding:24px;border-radius:20px;margin:17px 0}
 .balance h1{font-size:36px;margin:12px 0}
-.muted{color:#aaa;font-size:13px}
+.muted{color:#bbb;font-size:13px;line-height:1.6}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.icon{font-size:30px}
-button{background:#9565ff;border:0;border-radius:10px;color:white;padding:13px;font-weight:bold;cursor:pointer}
+.icon{font-size:29px}
+button{background:#895cf5;color:white;border:0;border-radius:10px;padding:13px;font-weight:bold;cursor:pointer}
 button:disabled{background:#555}
 .full{width:100%}
-input,select{width:100%;padding:14px;border-radius:10px;border:1px solid #444;background:#292943;color:white;margin:8px 0}
-nav{position:fixed;bottom:0;width:100%;background:#191932;display:flex;justify-content:space-around;padding:10px 2px}
-nav button{background:transparent;font-size:11px;padding:7px 4px}
+input,select{width:100%;padding:14px;border:1px solid #45455e;background:#292943;color:white;border-radius:10px;margin:9px 0}
+nav{position:fixed;bottom:0;left:0;width:100%;background:#17172d;display:flex;justify-content:space-around;padding:10px 2px;z-index:10}
+nav button{background:transparent;font-size:11px;padding:7px 3px}
 nav button.active{color:#c5a5ff}
-.task{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.history{padding:12px 0;border-bottom:1px solid #444;display:flex;justify-content:space-between}
-.method{border:1px solid #494966;border-radius:12px;padding:15px;margin:10px 0}
-.status{color:#e8bd6c;font-weight:bold}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #373750}
+.method{background:#282842;border:1px solid #454563;padding:15px;border-radius:12px;margin:12px 0}
+.tag{color:#e9c36e;font-weight:bold}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -43,20 +40,18 @@ nav button.active{color:#c5a5ff}
 <div id="username">Guest 👤</div>
 </header>
 
-<div class="container">
+<main>
 
 <section id="home" class="page active">
 <h2>Welcome to EarnHub!</h2>
-<p class="muted">Your Rewards Dashboard</p>
-
+<p class="muted">Your rewards dashboard</p>
 <div class="balance">
-<div class="muted">YOUR DEMO POINTS</div>
+<div class="muted">YOUR DEMO BALANCE</div>
 <h1 id="homeBalance">0 PTS</h1>
 <div class="muted">Demo points only · No cash value</div>
 </div>
-
 <div class="grid">
-<div class="card"><div class="icon">🎁</div><h3>Daily Bonus</h3><button class="full" onclick="daily()">Claim 10</button></div>
+<div class="card"><div class="icon">🎁</div><h3>Daily Reward</h3><button class="full" onclick="daily()">Claim 10</button></div>
 <div class="card"><div class="icon">🧠</div><h3>Quiz</h3><button class="full" onclick="go('quiz')">Play Quiz</button></div>
 <div class="card"><div class="icon">📋</div><h3>Tasks</h3><button class="full" onclick="go('tasks')">View Tasks</button></div>
 <div class="card"><div class="icon">💰</div><h3>Wallet</h3><button class="full" onclick="go('wallet')">Open Wallet</button></div>
@@ -80,60 +75,78 @@ nav button.active{color:#c5a5ff}
 
 <section id="wallet" class="page">
 <h2>💰 My Wallet</h2>
-
 <div class="balance">
 <div class="muted">TOTAL DEMO POINTS</div>
 <h1 id="walletBalance">0 PTS</h1>
-<p class="muted">Demo balance · Not withdrawable</p>
+<p class="muted">Demo points have no cash value.</p>
 </div>
-
 <div class="card">
-<h3>Withdrawal Overview</h3>
-<div class="history"><span>Minimum withdrawal</span><b>Not configured</b></div>
-<div class="history"><span>Available methods</span><b>Preview only</b></div>
-<div class="history"><span>Payment status</span><b class="status">Not connected</b></div>
-<button class="full" onclick="go('withdraw')">View Withdrawal Details</button>
+<h3>Withdrawal Summary</h3>
+<div class="item"><span>Available demo points</span><b id="walletAvailable">0 PTS</b></div>
+<div class="item"><span>Withdrawal status</span><b class="tag">Not enabled</b></div>
+<div class="item"><span>Payment setup</span><b>Not connected</b></div>
+<button class="full" onclick="go('withdraw')">🏦 View Withdrawal Details</button>
 </div>
-
-<h3>Recent Transactions</h3>
+<h3>Transaction History</h3>
 <div class="card" id="history">No transactions yet.</div>
 </section>
 
 <section id="withdraw" class="page">
-<h2>🏦 Withdrawal Details</h2>
+<h2>🏦 Withdrawal Center</h2>
 
 <div class="balance">
-<div class="muted">DEMO WALLET BALANCE</div>
+<div class="muted">YOUR AVAILABLE DEMO BALANCE</div>
 <h1 id="withdrawBalance">0 PTS</h1>
-<p class="muted">These points have no cash value.</p>
+<p class="muted">Demo points are not real money.</p>
 </div>
 
 <div class="card">
-<h3>Withdrawal Information</h3>
-<div class="history"><span>Minimum amount</span><b>Not configured</b></div>
-<div class="history"><span>Processing time</span><b>Not available</b></div>
-<div class="history"><span>UPI payment</span><b>Not connected</b></div>
-<div class="history"><span>Bank transfer</span><b>Not connected</b></div>
+<h3>📊 Withdrawal Information</h3>
+<div class="item"><span>Minimum withdrawal</span><b>Not configured</b></div>
+<div class="item"><span>Maximum withdrawal</span><b>Not configured</b></div>
+<div class="item"><span>Processing time</span><b>Not available</b></div>
+<div class="item"><span>Available balance</span><b id="available">0 PTS</b></div>
 </div>
 
 <div class="card">
-<h3>Select Payment Method</h3>
-<div class="method">📱 UPI <p class="muted">Integration not available</p></div>
-<div class="method">🏦 Bank Transfer <p class="muted">Integration not available</p></div>
-<p class="status">Demo Preview Only</p>
-<button class="full" disabled>Withdrawal Unavailable</button>
+<h3>💳 Payment Methods</h3>
+<div class="method">
+<h3>📱 UPI Transfer</h3>
+<p class="muted">UPI payment integration is not connected.</p>
+<b class="tag">Coming Soon</b>
+</div>
+<div class="method">
+<h3>🏦 Bank Transfer</h3>
+<p class="muted">Bank payment integration is not connected.</p>
+<b class="tag">Coming Soon</b>
+</div>
 </div>
 
-<p class="muted">Real withdrawals require a verified business, genuine available earnings, secure backend and an authorised payment provider. Do not enter your real bank or UPI details in this demo.</p>
+<div class="card">
+<h3>📝 Withdrawal Preview</h3>
+<label>Enter demo points amount</label>
+<input type="number" id="amount" min="1" placeholder="Enter points">
+<p class="muted">This is only a preview. It does not create a payment request.</p>
+<button class="full" onclick="preview()">Preview Withdrawal</button>
+<div id="previewResult" class="muted"></div>
+</div>
+
+<div class="card">
+<h3>📜 Withdrawal History</h3>
+<p class="muted">No real withdrawal requests have been submitted.</p>
+<div id="withdrawHistory"></div>
+</div>
+
+<p class="muted">Real withdrawals require genuine available earnings, verified users, a secure backend and an authorised payment provider. Do not enter UPI IDs, bank account details or passwords in this demo.</p>
 </section>
 
 <section id="referral" class="page">
-<h2>👥 Referral Program</h2>
+<h2>👥 Referral</h2>
 <div class="card">
 <div class="icon">🎉</div>
 <h3>Invite Friends</h3>
-<p class="muted">Referral system coming soon.</p>
-<button class="full" onclick="shareApp()">Share App</button>
+<p class="muted">Referral system will be available after backend integration.</p>
+<button class="full" onclick="shareApp()">Share EarnHub</button>
 </div>
 </section>
 
@@ -141,13 +154,12 @@ nav button.active{color:#c5a5ff}
 <h2>👤 My Profile</h2>
 <div class="card">
 <h3 id="profileName">Guest User</h3>
-<input id="nameInput" placeholder="Enter display name">
+<input id="nameInput" placeholder="Display name">
 <button class="full" onclick="saveName()">Save Profile</button>
 </div>
 <div class="card">
-<h3>Account Information</h3>
-<p>App: EarnHub</p>
-<p>Version: 4.0</p>
+<h3>App Details</h3>
+<p>EarnHub Version 5.0</p>
 <p>Account: Demo</p>
 </div>
 </section>
@@ -155,13 +167,13 @@ nav button.active{color:#c5a5ff}
 <section id="settings" class="page">
 <h2>⚙️ Settings</h2>
 <div class="card">
-<h3>App Settings</h3>
-<p>Version 4.0</p>
+<h3>Settings</h3>
+<p class="muted">EarnHub App Version 5.0</p>
 <button class="full" onclick="resetApp()">Reset Demo Data</button>
 </div>
 </section>
 
-</div>
+</main>
 
 <nav>
 <button class="active" onclick="go('home',this)">🏠<br>Home</button>
@@ -173,29 +185,46 @@ nav button.active{color:#c5a5ff}
 </nav>
 
 <script>
-const KEY='earnhub_v4';
-let data={points:0,done:[],history:[],name:'Guest User',daily:''};
+const KEY='earnhub_v5';
 
+function loadData(){
+let d={points:0,done:[],history:[],name:'Guest User',daily:''};
+for(const k of ['earnhub_v4','earnhub_v3']){
 try{
-const old=JSON.parse(localStorage.getItem(KEY));
-if(old)data={...data,...old};
+let old=JSON.parse(localStorage.getItem(k));
+if(old){
+d={...d,...old};
+break;
+}
 }catch(e){}
+}
+try{
+let current=JSON.parse(localStorage.getItem(KEY));
+if(current)d={...d,...current};
+}catch(e){}
+return d;
+}
+
+let data=loadData();
+data.points=Number(data.points)||0;
+data.done=Array.isArray(data.done)?data.done:[];
+data.history=Array.isArray(data.history)?data.history:[];
+data.name=data.name||'Guest User';
 
 const tasks=[
-{id:'a',name:'Explore Home',points:5},
-{id:'b',name:'Read App Guide',points:5},
-{id:'c',name:'Explore Rewards',points:5},
-{id:'d',name:'Visit Wallet',points:5}
+{id:'t1',name:'Explore Home',points:5},
+{id:'t2',name:'Read App Guide',points:5},
+{id:'t3',name:'Explore Rewards',points:5},
+{id:'t4',name:'Visit Wallet',points:5}
 ];
 
 const questions=[
 {q:'Which language creates webpage structure?',a:['HTML','CSS','Python'],correct:0},
 {q:'Which language styles a webpage?',a:['SQL','CSS','PHP'],correct:1},
-{q:'What does JS mean?',a:['JavaScript','JavaSheet','JustStyle'],correct:0}
+{q:'What does JS stand for?',a:['JavaScript','JavaSheet','JustStyle'],correct:0}
 ];
 
-let qIndex=0;
-let answered=false;
+let qi=0,answered=false;
 
 function save(){
 localStorage.setItem(KEY,JSON.stringify(data));
@@ -203,17 +232,13 @@ update();
 }
 
 function update(){
-['homeBalance','walletBalance','withdrawBalance'].forEach(id=>{
+['homeBalance','walletBalance','withdrawBalance','walletAvailable','available'].forEach(id=>{
 document.getElementById(id).innerText=data.points+' PTS';
 });
-document.getElementById('username').innerText=data.name;
+document.getElementById('username').innerText=data.name+' 👤';
 document.getElementById('profileName').innerText=data.name;
-
-document.getElementById('history').innerHTML=
-data.history.length?
-data.history.slice().reverse().map(x=>
-'<div class="history"><span>'+x.name+'</span><b>+'+x.points+' PTS</b></div>'
-).join(''):'No transactions yet.';
+document.getElementById('history').innerHTML=data.history.length?
+data.history.slice().reverse().map(x=>'<div class="item"><span>'+x.name+'</span><b>+'+x.points+' PTS</b></div>').join(''):'No transactions yet.';
 }
 
 function addPoints(n,name){
@@ -232,7 +257,7 @@ alert('10 Demo Points added!');
 
 function renderTasks(){
 document.getElementById('taskList').innerHTML=tasks.map(t=>
-'<div class="card task"><div><b>'+t.name+'</b><p class="muted">Demo task · '+t.points+' points</p></div><button '+(data.done.includes(t.id)?'disabled':'')+' onclick="finishTask(\''+t.id+'\')">'+(data.done.includes(t.id)?'Done':'Claim')+'</button></div>'
+'<div class="card"><div class="item"><b>'+t.name+'</b><b>'+t.points+' PTS</b></div><button class="full" '+(data.done.includes(t.id)?'disabled':'')+' onclick="finishTask(\''+t.id+'\')">'+(data.done.includes(t.id)?'Completed':'Complete Task')+'</button></div>'
 ).join('');
 }
 
@@ -245,7 +270,7 @@ renderTasks();
 }
 
 function renderQuiz(){
-let q=questions[qIndex];
+let q=questions[qi];
 answered=false;
 document.getElementById('question').innerText=q.q;
 document.getElementById('result').innerText='';
@@ -257,22 +282,36 @@ document.getElementById('answers').innerHTML=q.a.map((a,i)=>
 function answer(i){
 if(answered)return;
 answered=true;
-if(i===questions[qIndex].correct){
+if(i===questions[qi].correct){
 addPoints(10,'Quiz Demo Reward');
 document.getElementById('result').innerText='Correct! +10 Demo Points';
 }else{
-document.getElementById('result').innerText='Incorrect. Try next question.';
+document.getElementById('result').innerText='Incorrect. Try again!';
 }
 }
 
 function nextQuiz(){
-qIndex=(qIndex+1)%questions.length;
+qi=(qi+1)%questions.length;
 renderQuiz();
+}
+
+function preview(){
+let amount=Number(document.getElementById('amount').value);
+let result=document.getElementById('previewResult');
+if(!Number.isFinite(amount)||amount<=0){
+result.innerText='Enter a valid positive points amount.';
+return;
+}
+if(amount>data.points){
+result.innerText='Insufficient demo points.';
+return;
+}
+result.innerText='Preview: '+amount+' demo points selected. No money will be transferred and no request has been submitted.';
 }
 
 function saveName(){
 let n=document.getElementById('nameInput').value.trim();
-if(!n)return alert('Enter a name');
+if(!n)return alert('Enter a display name.');
 data.name=n;
 save();
 alert('Profile updated!');
@@ -280,9 +319,9 @@ alert('Profile updated!');
 
 function shareApp(){
 if(navigator.share){
-navigator.share({title:'EarnHub',text:'Check out EarnHub!',url:location.href});
+navigator.share({title:'EarnHub',text:'Explore EarnHub!',url:location.href});
 }else{
-alert('Share this link: '+location.href);
+alert(location.href);
 }
 }
 
@@ -300,12 +339,13 @@ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'))
 if(btn)btn.classList.add('active');
 if(id==='tasks')renderTasks();
 if(id==='quiz')renderQuiz();
+if(id==='withdraw')update();
+window.scrollTo(0,0);
 }
 
 update();
 renderTasks();
 renderQuiz();
 </script>
-
 </body>
 </html>
