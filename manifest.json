@@ -1,0 +1,19 @@
+
+{
+  "name": "EarnHub",
+  "short_name": "EarnHub",
+  "description": "Multi Earning Rewards App",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#151d35",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135706.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
